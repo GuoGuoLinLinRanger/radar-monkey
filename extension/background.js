@@ -20,8 +20,12 @@ async function ensureDocs() {
     const { docsVersion } = await chrome.storage.local.get('docsVersion');
     if (docsVersion === DOCS_VERSION) return;
     try {
-      const resume = await bundledDoc('general_resume.pdf', 'Tian Yi Tong - Resume.pdf');
-      const cover = await bundledDoc('general_cover.pdf', 'Tian Yi Tong - Cover Letter.pdf');
+      // Name the uploaded files after whoever set up their profile (no name is baked into the repo).
+      const { profile } = await chrome.storage.local.get('profile');
+      const who = [profile?.first_name, profile?.last_name].filter(Boolean).join(' ').trim();
+      const prefix = who ? `${who} - ` : '';
+      const resume = await bundledDoc('general_resume.pdf', `${prefix}Resume.pdf`);
+      const cover = await bundledDoc('general_cover.pdf', `${prefix}Cover Letter.pdf`);
       await chrome.storage.local.set({ resume, cover, docsVersion: DOCS_VERSION });
     } catch (e) { /* bundled file missing; leave whatever the user already set */ }
   })();

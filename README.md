@@ -62,6 +62,8 @@ python -m radar serve    # open http://localhost:8765
 
 1. Chrome → `chrome://extensions` → turn on **Developer mode** → **Load unpacked** → pick the `extension` folder.
 2. Its settings page opens. Fill in your profile, upload your resume, add answers to questions you see a lot.
+   Optional: drop `general_resume.pdf` / `general_cover.pdf` into `extension/` to preload them. Those files
+   are gitignored, so your resume never ends up in the repo. They upload as "First Last - Resume.pdf" using your profile name.
 3. On an application page, click the extension → **Fill this page** (or press **Alt+Shift+F**).
    Green outline = filled. Dashed = needs you.
 4. After you submit, click **I applied**. It shows up in your dashboard tracker next time it's open.
